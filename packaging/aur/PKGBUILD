@@ -1,10 +1,10 @@
-# Maintainer: ronetrscr <ronetrscr at users dot noreply dot github dot com>
+# Maintainer: ronetrscr <omarcrcrs at users dot noreply dot github dot com>
 pkgname=rwriter
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Retro Writer: a word processor for the terminal, with vim keys, Word shortcuts and .odt files"
 arch=('x86_64' 'aarch64')
-url="https://github.com/ronetrscr/RetroOffice"
+url="https://github.com/omarcrcrs/RetroOffice-RWriter"
 license=('MIT')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
@@ -15,27 +15,27 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 prepare() {
-  cd "RetroOffice-$pkgver"
+  cd "RetroOffice-RWriter-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-  cd "RetroOffice-$pkgver"
+  cd "RetroOffice-RWriter-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release --package retro-writer
 }
 
 check() {
-  cd "RetroOffice-$pkgver"
+  cd "RetroOffice-RWriter-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo test --frozen --workspace
 }
 
 package() {
-  cd "RetroOffice-$pkgver"
+  cd "RetroOffice-RWriter-$pkgver"
   install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"
   install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"

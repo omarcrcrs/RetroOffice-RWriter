@@ -28,15 +28,15 @@ rustup default stable
 Con el código descargado:
 
 ```
-git clone https://github.com/ronetrscr/RetroOffice
-cd RetroOffice
+git clone https://github.com/omarcrcrs/RetroOffice-RWriter
+cd RetroOffice-RWriter
 cargo install --path crates/retro-writer --locked
 ```
 
 O sin descargarlo a mano:
 
 ```
-cargo install --git https://github.com/ronetrscr/RetroOffice retro-writer --locked
+cargo install --git https://github.com/omarcrcrs/RetroOffice-RWriter retro-writer --locked
 ```
 
 El programa queda en `~/.cargo/bin/rwriter`. Si la consola dice que no conoce `rwriter`, esa carpeta falta en el PATH:
@@ -46,7 +46,7 @@ El programa queda en `~/.cargo/bin/rwriter`. Si la consola dice que no conoce `r
 | fish | `fish_add_path ~/.cargo/bin` |
 | bash o zsh | agregar `export PATH="$HOME/.cargo/bin:$PATH"` a `~/.bashrc` o `~/.zshrc` |
 
-En Debian y Ubuntu también se puede instalar el paquete `.deb` de la página de [versiones](https://github.com/ronetrscr/RetroOffice/releases) con `sudo apt install ./rwriter_0.1.0-1_amd64.deb`, y en Arch y CachyOS, con el `PKGBUILD` de `packaging/aur` (`makepkg -si`). Los detalles están en [`packaging/LEEME.md`](packaging/LEEME.md).
+En Debian y Ubuntu también se puede instalar el paquete `.deb` de la página de [versiones](https://github.com/omarcrcrs/RetroOffice-RWriter/releases) con `sudo apt install ./rwriter_0.1.0-1_amd64.deb`, y en Arch y CachyOS, con el `PKGBUILD` de `packaging/aur` (`makepkg -si`). Los detalles están en [`packaging/LEEME.md`](packaging/LEEME.md).
 
 Para que revise la ortografía hacen falta los diccionarios del sistema, los mismos de LibreOffice:
 

@@ -20,7 +20,7 @@ Retro Writer is the first piece of Retro Office. It is written in Rust.
 
 ### Debian and Ubuntu
 
-Download `rwriter_0.1.0-1_amd64.deb` from the [releases page](https://github.com/ronetrscr/RetroOffice/releases), then:
+Download `rwriter_0.1.0-1_amd64.deb` from the [releases page](https://github.com/omarcrcrs/RetroOffice-RWriter/releases), then:
 
 ```
 sudo apt install ./rwriter_0.1.0-1_amd64.deb
@@ -33,8 +33,8 @@ The package was built on Ubuntu 24.04, and needs that or newer (Debian 13 or new
 With the `PKGBUILD` of this repository:
 
 ```
-git clone https://github.com/ronetrscr/RetroOffice
-cd RetroOffice/packaging/aur
+git clone https://github.com/omarcrcrs/RetroOffice-RWriter
+cd RetroOffice-RWriter/packaging/aur
 makepkg -si
 ```
 
@@ -43,14 +43,14 @@ makepkg -si
 Rust 1.85 or newer is needed. If `cargo --version` answers, you have it.
 
 ```
-cargo install --git https://github.com/ronetrscr/RetroOffice retro-writer --locked
+cargo install --git https://github.com/omarcrcrs/RetroOffice-RWriter retro-writer --locked
 ```
 
 Or from a copy of the code:
 
 ```
-git clone https://github.com/ronetrscr/RetroOffice
-cd RetroOffice
+git clone https://github.com/omarcrcrs/RetroOffice-RWriter
+cd RetroOffice-RWriter
 cargo install --path crates/retro-writer --locked
 ```
 

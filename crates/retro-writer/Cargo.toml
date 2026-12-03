@@ -33,7 +33,7 @@ image.workspace = true
 # `packaging/LEEME.md`). The package is named after the command.
 [package.metadata.deb]
 name = "rwriter"
-maintainer = "ronetrscr <ronetrscr@users.noreply.github.com>"
+maintainer = "ronetrscr <omarcrcrs@users.noreply.github.com>"
 copyright = "2026, ronetrscr"
 license-file = ["../../LICENSE", "0"]
 section = "editors"
