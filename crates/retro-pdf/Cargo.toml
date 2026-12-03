@@ -1,0 +1,20 @@
+[package]
+name = "retro-pdf"
+description = "Writing a Retro Office document as a PDF file."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+# Packs the pixels of a picture the way PDF wants them.
+flate2.workspace = true
+retro-core.workspace = true
+# Draws a formula with characters, the way it is on the page.
+retro-math.workspace = true
+retro-picture.workspace = true
+
+[dev-dependencies]
+# The tests make small pictures of their own to export.
+image.workspace = true

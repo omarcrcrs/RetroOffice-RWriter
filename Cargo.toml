@@ -1,0 +1,74 @@
+# Retro Office workspace: one folder, several crates that are built together.
+[workspace]
+resolver = "3"
+members = [
+    "crates/retro-core",
+    "crates/retro-math",
+    "crates/retro-odf",
+    "crates/retro-pdf",
+    "crates/retro-picture",
+    "crates/retro-spell",
+    "crates/retro-writer",
+]
+
+# Values shared by every crate (each crate opts in with `x.workspace = true`).
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/ronetrscr/RetroOffice"
+authors = ["ronetrscr"]
+
+# The dictionaries are read every time the program starts, and a picture
+# is turned into colors when it is put in. The code that does those two
+# things is compiled at full speed even in development builds, or
+# `cargo run` would take a second to open and several to show a
+# photograph. Everything else is compiled the quick way.
+[profile.dev.package.retro-spell]
+opt-level = 3
+[profile.dev.package.spellbook]
+opt-level = 3
+[profile.dev.package.retro-picture]
+opt-level = 3
+# The library that reads pictures, and the ones it reads PNG and JPEG with.
+[profile.dev.package.image]
+opt-level = 3
+[profile.dev.package.png]
+opt-level = 3
+[profile.dev.package.fdeflate]
+opt-level = 3
+[profile.dev.package.simd-adler32]
+opt-level = 3
+[profile.dev.package.crc32fast]
+opt-level = 3
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+[profile.dev.package.zune-core]
+opt-level = 3
+# And the one that packs the pixels of a picture into a PDF.
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.zlib-rs]
+opt-level = 3
+[profile.dev.package.retro-pdf]
+opt-level = 3
+
+# One place to pin the version of each dependency.
+[workspace.dependencies]
+ratatui = "0.30"
+unicode-width = "0.2"
+roxmltree = "0.21"
+spellbook = "0.4"
+# Only the two kinds of picture a document takes.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+# Compression for the pixels that go into a PDF. The .odt writer brings it
+# along already.
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+# Only what an .odt needs: plain "deflate" compression, written in Rust.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+retro-core = { path = "crates/retro-core" }
+retro-math = { path = "crates/retro-math" }
+retro-odf = { path = "crates/retro-odf" }
+retro-pdf = { path = "crates/retro-pdf" }
+retro-picture = { path = "crates/retro-picture" }
+retro-spell = { path = "crates/retro-spell" }

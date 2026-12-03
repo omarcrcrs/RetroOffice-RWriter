@@ -1,0 +1,13 @@
+[package]
+name = "retro-picture"
+description = "Reads the pictures of Retro Office and makes them small enough to draw with characters."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+# Reads PNG and JPEG files into pixels, and scales them. Written in Rust.
+image.workspace = true
+retro-core.workspace = true

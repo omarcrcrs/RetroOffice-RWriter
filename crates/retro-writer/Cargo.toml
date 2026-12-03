@@ -1,0 +1,53 @@
+[package]
+name = "retro-writer"
+description = "Retro Writer: a word processor for the terminal, with vim keys, Word shortcuts, a typewriter page and .odt files."
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+# The program you type in the console is `rwriter`.
+[[bin]]
+name = "rwriter"
+path = "src/main.rs"
+
+[dependencies]
+# Packs the pixels of a picture before they are sent to the terminal.
+flate2.workspace = true
+ratatui.workspace = true
+retro-core.workspace = true
+# Draws formulas with characters.
+retro-math.workspace = true
+retro-odf.workspace = true
+retro-pdf.workspace = true
+retro-picture.workspace = true
+retro-spell.workspace = true
+
+[dev-dependencies]
+# The tests make small pictures of their own to put in documents.
+image.workspace = true
+
+# How the Debian package is made: `cargo deb -p retro-writer` (see
+# `packaging/LEEME.md`). The package is named after the command.
+[package.metadata.deb]
+name = "rwriter"
+maintainer = "ronetrscr <ronetrscr@users.noreply.github.com>"
+copyright = "2026, ronetrscr"
+license-file = ["../../LICENSE", "0"]
+section = "editors"
+priority = "optional"
+depends = "$auto"
+recommends = "hunspell-es, hunspell-en-us"
+extended-description = """\
+Retro Writer is a word processor that runs in the terminal. It is driven
+with the keys of vim, the shortcuts of Word or the mouse, writes on a page
+like that of a typewriter, and saves .odt documents that LibreOffice, Word
+and Google Docs open. It has tables, images, formulas written as in LaTeX,
+spelling in Spanish and English, and exports to PDF. In kitty, Ghostty and
+Konsole images are drawn in full; in other terminals, with half blocks."""
+assets = [
+    ["target/release/rwriter", "usr/bin/", "755"],
+    ["../../README.md", "usr/share/doc/rwriter/README.md", "644"],
+]

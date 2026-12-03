@@ -1,0 +1,13 @@
+[package]
+name = "retro-math"
+description = "Formulas for Retro Office: from LaTeX, as they are typed, to a drawing made of characters."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+# Says how many cells a character takes in a terminal: a formula is drawn
+# one character to a cell, so it can only use the ones that take one.
+unicode-width.workspace = true

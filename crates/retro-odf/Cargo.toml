@@ -1,0 +1,17 @@
+[package]
+name = "retro-odf"
+description = "Reading and writing OpenDocument files for Retro Office."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+retro-core.workspace = true
+# Writes a formula the way documents keep them, and draws it to know its size.
+retro-math.workspace = true
+# The XML parser used to read files.
+roxmltree.workspace = true
+# An .odt file is a ZIP archive with XML files inside.
+zip.workspace = true
